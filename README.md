@@ -1,6 +1,6 @@
 # RippleScope
 
-Detect sharp-wave ripples in human intracranial EEG, look at each one, and label it.
+A Python toolbox to detect sharp-wave ripples in human intracranial EEG, look at each one, and label it.
 
 ![The RippleScope window](docs/ripplescope_gui.png)
 
@@ -11,7 +11,7 @@ Detect sharp-wave ripples in human intracranial EEG, look at each one, and label
 - **Curation interface** (Python): shows one detected event at a time and saves your label.
 - **Detector** (Python): finds ripples in one channel, with the same steps and the same results as the MATLAB pipeline.
 - **Filters** (Python): line-noise removal, 1 Hz high-pass and 250 Hz low-pass.
-- **Full pipeline** (MATLAB): adds the two steps that need the whole electrode, rejection by the reference contact and rejection near epileptic discharges.
+- **Original pipeline** (MATLAB): also included. It adds two steps that need the whole electrode: rejection by the reference contact and rejection near epileptic discharges.
 
 ## Start
 
@@ -137,7 +137,7 @@ Before you run it:
 | `detector/` | Python detector |
 | `filters/` | Python line-noise and band filters |
 | `examples/` | the simulated recording and the script that makes it |
-| `matlab_pipeline/` | full MATLAB pipeline |
+| `matlab_pipeline/` | original MATLAB pipeline |
 | `matlab_old/` | the first RippleScope interface, in MATLAB (no longer updated) |
 | `docs/` | picture of the window and drawing of the workflow |
 
