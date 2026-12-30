@@ -1,12 +1,12 @@
-function swr_review_gui()
-    % Simple SWR Review GUI
+function rippleScope()
+    % RippleScope: simple SWR Review GUI
     % Data structure expected:
     % data1: raw, bandpassed, power
     % data2: spectrogram
     % data3: psd
     
     % Initialize
-    fig = figure('Name', 'SWR Review', 'NumberTitle', 'off', ...
+    fig = figure('Name', 'RippleScope - SWR Review', 'NumberTitle', 'off', ...
                  'Position', [100, 100, 1200, 800], ...
                  'KeyPressFcn', @keyPress);
     
