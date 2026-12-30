@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1582" viewBox="0 0 1840 1582">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333333"/>
+    </marker>
+    <style>
+  .box   { stroke:#333333; stroke-width:1.4; }
+  .proc  { fill:#FFFFFF; }
+  .term  { fill:#EDEDED; }
+  .dec   { fill:#FFF6E0; }
+  .stop  { fill:#FBE3DE; }
+  .warn  { fill:#E4F0FB; }
+  .oper  { fill:#EAF7EA; }
+  .view  { fill:#F1ECFA; }
+  .lbl   { font-family:Helvetica,Arial,sans-serif; font-size:14.0px; fill:#111111; }
+  .lblb  { font-family:Helvetica,Arial,sans-serif; font-size:14.0px; fill:#111111; font-weight:bold; }
+  .small { font-family:Helvetica,Arial,sans-serif; font-size:12.5px; fill:#444444; }
+  .edge  { stroke:#333333; stroke-width:1.4; fill:none; }
+  .edged { stroke:#777777; stroke-width:1.3; fill:none; stroke-dasharray:5 4; }
+  .sect  { font-family:Helvetica,Arial,sans-serif; font-size:17px; fill:#111111; font-weight:bold; }
+  .ttl   { font-family:Helvetica,Arial,sans-serif; font-size:23px; fill:#000000; font-weight:bold; }
+  .sub   { font-family:Helvetica,Arial,sans-serif; font-size:14px; fill:#555555; font-style:italic; }
+</style>
+  </defs>
+  <rect id="canvas" x="0" y="0" width="1840" height="1582" fill="#FFFFFF"/>
+  <g id="title">
+    <text class="ttl" x="60" y="46">Curation interface: workflow of one labeling pass</text>
+    <text class="sub" x="60" y="72">The interface removes only events whose 1 s window is incomplete. Every other check and every number is shown, never used to reject an event.</text>
+  </g>
+  <g id="sect1">
+    <text class="sect" x="60" y="126">1.  Build the list of events</text>
+    <path class="edge" d="M 60 134 L 530 134" stroke-width="1.8"/>
+  </g>
+  <g id="sect2">
+    <text class="sect" x="990" y="126">2.  For each event: compute, show, label</text>
+    <path class="edge" d="M 990 134 L 1460 134" stroke-width="1.8"/>
+  </g>
+  <g id="c1_start">
+    <rect class="box term" x="60.0" y="150.0" width="470.0" height="40.0" rx="22" ry="22"/>
+    <text class="lbl" x="295.0" y="174.3" text-anchor="middle">START</text>
+  </g>
+  <g id="e_c1_pick">
+    <path class="edge" d="M 295.0 190.0 L 295.0 212.0" marker-end="url(#arrow)"/>
+  </g>
+  <g id="c1_pick">
+    <rect class="box oper" x="60.0" y="220.0" width="470.0" height="58.0" rx="5" ry="5"/>
+    <text class="lbl" x="295.0" y="244.3" text-anchor="middle">The reviewer chooses a participant and an epoch: task, post-task</text>
+    <text class="lbl" x="295.0" y="262.3" text-anchor="middle">rest, or both.</text>
+  </g>
+  <g id="e_c1_each">
+    <path class="edge" d="M 295.0 278.0 L 295.0 300.0" marker-end="url(#arrow)"/>
+  </g>
+  <g id="c1_each">
+    <rect class="box proc" x="60.0" y="308.0" width="470.0" height="58.0" rx="5" ry="5"/>
+    <text class="lbl" x="295.0" y="332.3" text-anchor="middle">Take the participant's events one at a time. The next four steps</text>
+    <text class="lbl" x="295.0" y="350.3" text-anchor="middle">repeat for each event.</text>
+  </g>
+  <g id="e_c1_epoch">
+    <path class="edge" d="M 295.0 366.0 L 295.0 388.0" marker-end="url(#arrow)"/>
+  </g>
+  <g id="c1_epoch">
+    <polygon class="box dec" points="78.0,396.0 512.0,396.0 530.0,420.0 512.0,444.0 78.0,444.0 60.0,420.0"/>
+    <text class="lbl" x="295.0" y="424.3" text-anchor="middle">Is the event in the chosen epoch?</text>
+  </g>
+  <g id="e_c1_edge">
+    <path class="edge" d="M 295.0 444.0 L 295.0 466.0" marker-end="url(#arrow)"/>
+    <text class="small" x="303.0" y="458.0" text-anchor="start">yes</text>
+  </g>
+  <g id="c1_epoch_side">
+    <rect class="box warn" x="575.0" y="400.0" width="275.0" height="40.0" rx="5" ry="5"/>
+    <text class="lbl" x="712.5" y="424.3" text-anchor="middle">Leave it out of this list.</text>
+    <path class="edge" d="M 530.0 420.0 L 567.0 420.0" marker-end="url(#arrow)"/>
+    <text class="small" x="536.0" y="414.0" text-anchor="start">no</text>
+  </g>
+  <g id="c1_edge">
+    <polygon class="box dec" points="78.0,474.0 512.0,474.0 530.0,507.0 512.0,540.0 78.0,540.0 60.0,507.0"/>
+    <text class="lbl" x="295.0" y="502.3" text-anchor="middle">Does the 1 s window around the event reach past the start</text>
+    <text class="lbl" x="295.0" y="520.3" text-anchor="middle">or end of the recording?</text>
+  </g>
+  <g id="e_c1_near">
+    <path class="edge" d="M 295.0 540.0 L 295.0 567.0" marker-end="url(#arrow)"/>
+    <text class="small" x="303.0" y="554.0" text-anchor="start">no</text>
+  </g>
+  <g id="c1_edge_side">
+    <rect class="box stop" x="575.0" y="469.0" width="275.0" height="76.0" rx="5" ry="5"/>
+    <text class="lbl" x="712.5" y="493.3" text-anchor="middle">Remove the event: its 1 s window is</text>
+    <text class="lbl" x="712.5" y="511.3" text-anchor="middle">incomplete. This is the only event</text>
+    <text class="lbl" x="712.5" y="529.3" text-anchor="middle">the interface removes.</text>
+    <path class="edge" d="M 530.0 507.0 L 567.0 507.0" marker-end="url(#arrow)"/>
+    <text class="small" x="536.0" y="501.0" text-anchor="start">yes</text>
+  </g>
+  <g id="c1_near">
+    <polygon class="box dec" points="78.0,575.0 512.0,575.0 530.0,599.0 512.0,623.0 78.0,623.0 60.0,599.0"/>
+    <text class="lbl" x="295.0" y="603.3" text-anchor="middle">Is another ripple on the same contact within 0.5 s?</text>
+  </g>
+  <g id="e_c1_add">
+    <path class="edge" d="M 295.0 623.0 L 295.0 650.0" marker-end="url(#arrow)"/>
+    <text class="small" x="303.0" y="637.0" text-anchor="start">no</text>
+  </g>
+  <g id="c1_near_side">
+    <rect class="box warn" x="575.0" y="570.0" width="275.0" height="58.0" rx="5" ry="5"/>
+    <text class="lbl" x="712.5" y="594.3" text-anchor="middle">Keep the event and note the</text>
+    <text class="lbl" x="712.5" y="612.3" text-anchor="middle">neighbor in the figure title.</text>
+    <path class="edge" d="M 530.0 599.0 L 567.0 599.0" marker-end="url(#arrow)"/>
+    <text class="small" x="536.0" y="593.0" text-anchor="start">yes</text>
+    <path class="edge" d="M 712.5 628.0 L 712.5 678.0 L 538.0 678.0" marker-end="url(#arrow)"/>
+  </g>
+  <g id="c1_add">
+    <rect class="box proc" x="60.0" y="658.0" width="470.0" height="40.0" rx="5" ry="5"/>
+    <text class="lbl" x="295.0" y="682.3" text-anchor="middle">Add the event to the list.</text>
+  </g>
+  <g id="e_c1_empty">
+    <path class="edge" d="M 295.0 698.0 L 295.0 720.0" marker-end="url(#arrow)"/>
+  </g>
+  <g id="c1_empty">
+    <polygon class="box dec" points="78.0,728.0 512.0,728.0 530.0,752.0 512.0,776.0 78.0,776.0 60.0,752.0"/>
+    <text class="lbl" x="295.0" y="756.3" text-anchor="middle">Is the list empty after the last event?</text>
+  </g>
+  <g id="e_c1_ready">
+    <path class="edge" d="M 295.0 776.0 L 295.0 803.0" marker-end="url(#arrow)"/>
+    <text class="small" x="303.0" y="790.0" text-anchor="start">no</text>
+  </g>
+  <g id="c1_empty_side">
+    <rect class="box warn" x="575.0" y="723.0" width="275.0" height="58.0" rx="5" ry="5"/>
+    <text class="lbl" x="712.5" y="747.3" text-anchor="middle">Show 'no events'. The reviewer</text>
+    <text class="lbl" x="712.5" y="765.3" text-anchor="middle">chooses again.</text>
+    <path class="edge" d="M 530.0 752.0 L 567.0 752.0" marker-end="url(#arrow)"/>
+    <text class="small" x="536.0" y="746.0" text-anchor="start">yes</text>
+  </g>
+  <g id="c1_ready">
+    <rect class="box proc" x="60.0" y="811.0" width="470.0" height="58.0" rx="5" ry="5"/>
+    <text class="lbl" x="295.0" y="835.3" text-anchor="middle">Show how many events are in the list and how many have a label.</text>
+    <text class="lbl" x="295.0" y="853.3" text-anchor="middle">Start where the reviewer last stopped, or at the first event.</text>
+  </g>
+  <g id="c2_view">
+    <rect class="box oper" x="990.0" y="150.0" width="470.0" height="40.0" rx="5" ry="5"/>
+    <text class="lbl" x="1225.0" y="174.3" text-anchor="middle">The reviewer chooses the view: QC, PSD + 1/f or Figure.</text>
+  </g>
+  <g id="e_c2_read">
+    <path class="edge" d="M 1225.0 190.0 L 1225.0 212.0" marker-end="url(#arrow)"/>
+  </g>
+  <g id="c2_read">
+    <rect class="box proc" x="990.0" y="220.0" width="470.0" height="76.0" rx="5" ry="5"/>
+    <text class="lbl" x="1225.0" y="244.3" text-anchor="middle">Take the recorded signal around the event. QC and PSD + 1/f</text>
+    <text class="lbl" x="1225.0" y="262.3" text-anchor="middle">views: the 1 s window, plus a ±100 ms close-up. Figure view:</text>
+    <text class="lbl" x="1225.0" y="280.3" text-anchor="middle">±100 ms only.</text>
+  </g>
+  <g id="e_c2_finite">
+    <path class="edge" d="M 1225.0 296.0 L 1225.0 318.0" marker-end="url(#arrow)"/>
+  </g>
+  <g id="c2_finite">
+    <polygon class="box dec" points="1008.0,326.0 1442.0,326.0 1460.0,350.0 1442.0,374.0 1008.0,374.0 990.0,350.0"/>
+    <text class="lbl" x="1225.0" y="354.3" text-anchor="middle">Is the signal complete, with no missing values?</text>
+  </g>
+  <g id="e_c2_band">
+    <path class="edge" d="M 1225.0 374.0 L 1225.0 401.0" marker-end="url(#arrow)"/>
+    <text class="small" x="1233.0" y="388.0" text-anchor="start">yes</text>
+  </g>
+  <g id="c2_finite_side">
+    <rect class="box warn" x="1505.0" y="321.0" width="275.0" height="58.0" rx="5" ry="5"/>
+    <text class="lbl" x="1642.5" y="345.3" text-anchor="middle">Show a message. This event cannot</text>
+    <text class="lbl" x="1642.5" y="363.3" text-anchor="middle">be labeled.</text>
+    <path class="edge" d="M 1460.0 350.0 L 1497.0 350.0" marker-end="url(#arrow)"/>
+    <text class="small" x="1466.0" y="344.0" text-anchor="start">no</text>
+  </g>
+  <g id="c2_band">
+    <rect class="box proc" x="990.0" y="409.0" width="470.0" height="58.0" rx="5" ry="5"/>
+    <text class="lbl" x="1225.0" y="433.3" text-anchor="middle">Ripple-band signal: taper the ends of the signal, then keep only</text>
+    <text class="lbl" x="1225.0" y="451.3" text-anchor="middle">70–180 Hz.</text>
+  </g>
+  <g id="e_c2_power">
+    <path class="edge" d="M 1225.0 467.0 L 1225.0 489.0" marker-end="url(#arrow)"/>
+  </g>
+  <g id="c2_power">
+    <rect class="box proc" x="990.0" y="497.0" width="470.0" height="76.0" rx="5" ry="5"/>
+    <text class="lbl" x="1225.0" y="521.3" text-anchor="middle">Ripple power: square the ripple-band amplitude, smooth it, and</text>
+    <text class="lbl" x="1225.0" y="539.3" text-anchor="middle">express it in standard deviations from this window's mean. A line</text>
+    <text class="lbl" x="1225.0" y="557.3" text-anchor="middle">marks 2 SD.</text>
+  </g>
+  <g id="e_c2_spec">
+    <path class="edge" d="M 1225.0 573.0 L 1225.0 595.0" marker-end="url(#arrow)"/>
+  </g>
+  <g id="c2_spec">
+    <rect class="box proc" x="990.0" y="603.0" width="470.0" height="58.0" rx="5" ry="5"/>
+    <text class="lbl" x="1225.0" y="627.3" text-anchor="middle">Spectrogram: power at each frequency from 1 to 200 Hz over</text>
+    <text class="lbl" x="1225.0" y="645.3" text-anchor="middle">time, relative to its median across the window.</text>
+  </g>
+  <g id="e_c2_spectrum">
+    <path class="edge" d="M 1225.0 661.0 L 1225.0 683.0" marker-end="url(#arrow)"/>
+  </g>
+  <g id="c2_spectrum">
+    <rect class="box proc" x="990.0" y="691.0" width="470.0" height="58.0" rx="5" ry="5"/>
+    <text class="lbl" x="1225.0" y="715.3" text-anchor="middle">Spectrum: average the spectrogram over the 40 ms on each side</text>
+    <text class="lbl" x="1225.0" y="733.3" text-anchor="middle">of the event. Zero means no change from the median.</text>
+  </g>
+  <g id="e_c2_peak">
+    <path class="edge" d="M 1225.0 749.0 L 1225.0 771.0" marker-end="url(#arrow)"/>
+  </g>
+  <g id="c2_peak">
+    <rect class="box proc" x="990.0" y="779.0" width="470.0" height="94.0" rx="5" ry="5"/>
+    <text class="lbl" x="1225.0" y="803.3" text-anchor="middle">Find the highest peak between 70 and 180 Hz and show its</text>
+    <text class="lbl" x="1225.0" y="821.3" text-anchor="middle">numbers: frequency, height, prominence, how far it rises above</text>
+    <text class="lbl" x="1225.0" y="839.3" text-anchor="middle">the frequencies outside the band, noise z, and distance to the</text>
+    <text class="lbl" x="1225.0" y="857.3" text-anchor="middle">band edge.</text>
+  </g>
+  <g id="e_c2_mode">
+    <path class="edge" d="M 1225.0 873.0 L 1225.0 895.0" marker-end="url(#arrow)"/>
+  </g>
+  <g id="c2_mode">
+    <polygon class="box dec" points="1008.0,903.0 1442.0,903.0 1460.0,927.0 1442.0,951.0 1008.0,951.0 990.0,927.0"/>
+    <text class="lbl" x="1225.0" y="931.3" text-anchor="middle">Is the view PSD + 1/f or Figure?</text>
+  </g>
+  <g id="e_c2_draw">
+    <path class="edge" d="M 1225.0 951.0 L 1225.0 1023.0" marker-end="url(#arrow)"/>
+    <text class="small" x="1233.0" y="965.0" text-anchor="start">no</text>
+  </g>
+  <g id="c2_mode_side">
+    <rect class="box view" x="1505.0" y="853.0" width="275.0" height="148.0" rx="5" ry="5"/>
+    <text class="lbl" x="1642.5" y="877.3" text-anchor="middle">PSD + 1/f: also compute the power</text>
+    <text class="lbl" x="1642.5" y="895.3" text-anchor="middle">spectrum of the 1 s window, fit the</text>
+    <text class="lbl" x="1642.5" y="913.3" text-anchor="middle">1/f background without 70–180 Hz,</text>
+    <text class="lbl" x="1642.5" y="931.3" text-anchor="middle">and measure the peak above the fit.</text>
+    <text class="lbl" x="1642.5" y="949.3" text-anchor="middle">Figure: compute the power</text>
+    <text class="lbl" x="1642.5" y="967.3" text-anchor="middle">spectrum of the ±100 ms window,</text>
+    <text class="lbl" x="1642.5" y="985.3" text-anchor="middle">with no background removed.</text>
+    <path class="edge" d="M 1460.0 927.0 L 1497.0 927.0" marker-end="url(#arrow)"/>
+    <text class="small" x="1466.0" y="921.0" text-anchor="start">yes</text>
+    <path class="edge" d="M 1642.5 1001.0 L 1642.5 1069.0 L 1468.0 1069.0" marker-end="url(#arrow)"/>
+  </g>
+  <g id="c2_draw">
+    <rect class="box proc" x="990.0" y="1031.0" width="470.0" height="76.0" rx="5" ry="5"/>
+    <text class="lbl" x="1225.0" y="1055.3" text-anchor="middle">Draw the panels of the chosen view, with the event's details in</text>
+    <text class="lbl" x="1225.0" y="1073.3" text-anchor="middle">the title. The numbers are only shown; they never accept or</text>
+    <text class="lbl" x="1225.0" y="1091.3" text-anchor="middle">reject an event.</text>
+  </g>
+  <g id="e_c2_label">
+    <path class="edge" d="M 1225.0 1107.0 L 1225.0 1129.0" marker-end="url(#arrow)"/>
+  </g>
+  <g id="c2_label">
+    <rect class="box oper" x="990.0" y="1137.0" width="470.0" height="76.0" rx="5" ry="5"/>
+    <text class="lbl" x="1225.0" y="1161.3" text-anchor="middle">The reviewer labels the event SWR, Ripple ONLY, Doubt or NOT</text>
+    <text class="lbl" x="1225.0" y="1179.3" text-anchor="middle">SWR, or sets it aside as For Later. The arrow keys move</text>
+    <text class="lbl" x="1225.0" y="1197.3" text-anchor="middle">between events without labeling.</text>
+  </g>
+  <g id="e_c2_save">
+    <path class="edge" d="M 1225.0 1213.0 L 1225.0 1235.0" marker-end="url(#arrow)"/>
+  </g>
+  <g id="c2_label_side">
+    <rect class="box oper" x="1505.0" y="1137.0" width="275.0" height="76.0" rx="5" ry="5"/>
+    <text class="lbl" x="1642.5" y="1161.3" text-anchor="middle">Ctrl+S saves the figure of this</text>
+    <text class="lbl" x="1642.5" y="1179.3" text-anchor="middle">event as PNG, SVG and PDF. No</text>
+    <text class="lbl" x="1642.5" y="1197.3" text-anchor="middle">label is saved.</text>
+    <path class="edged" d="M 1460.0 1175.0 L 1505.0 1175.0"/>
+    <text class="small" x="1466.0" y="1169.0" text-anchor="start">Ctrl+S</text>
+  </g>
+  <g id="c2_save">
+    <rect class="box proc" x="990.0" y="1243.0" width="470.0" height="58.0" rx="5" ry="5"/>
+    <text class="lbl" x="1225.0" y="1267.3" text-anchor="middle">Save the label and the event's numbers in the label table. A new</text>
+    <text class="lbl" x="1225.0" y="1285.3" text-anchor="middle">label replaces the old one.</text>
+  </g>
+  <g id="e_c2_png">
+    <path class="edge" d="M 1225.0 1301.0 L 1225.0 1323.0" marker-end="url(#arrow)"/>
+  </g>
+  <g id="c2_png">
+    <rect class="box proc" x="990.0" y="1331.0" width="470.0" height="58.0" rx="5" ry="5"/>
+    <text class="lbl" x="1225.0" y="1355.3" text-anchor="middle">Save a picture (PNG) of the labeled event, replacing any earlier</text>
+    <text class="lbl" x="1225.0" y="1373.3" text-anchor="middle">picture of it in this view.</text>
+  </g>
+  <g id="e_c2_auto">
+    <path class="edge" d="M 1225.0 1389.0 L 1225.0 1411.0" marker-end="url(#arrow)"/>
+  </g>
+  <g id="c2_auto">
+    <polygon class="box dec" points="1008.0,1419.0 1442.0,1419.0 1460.0,1443.0 1442.0,1467.0 1008.0,1467.0 990.0,1443.0"/>
+    <text class="lbl" x="1225.0" y="1447.3" text-anchor="middle">Is auto-advance on, or was the event set aside (For Later)?</text>
+  </g>
+  <g id="e_c2_next">
+    <path class="edge" d="M 1225.0 1467.0 L 1225.0 1494.0" marker-end="url(#arrow)"/>
+    <text class="small" x="1233.0" y="1481.0" text-anchor="start">yes</text>
+  </g>
+  <g id="c2_auto_side">
+    <rect class="box warn" x="1505.0" y="1414.0" width="275.0" height="58.0" rx="5" ry="5"/>
+    <text class="lbl" x="1642.5" y="1438.3" text-anchor="middle">Stay on this event so the label can</text>
+    <text class="lbl" x="1642.5" y="1456.3" text-anchor="middle">be changed.</text>
+    <path class="edge" d="M 1460.0 1443.0 L 1497.0 1443.0" marker-end="url(#arrow)"/>
+    <text class="small" x="1466.0" y="1437.0" text-anchor="start">no</text>
+  </g>
+  <g id="c2_next">
+    <rect class="box proc" x="990.0" y="1502.0" width="470.0" height="40.0" rx="5" ry="5"/>
+    <text class="lbl" x="1225.0" y="1526.3" text-anchor="middle">Go to the next event and remember where the reviewer stopped.</text>
+  </g>
+  <g id="e_empty_back">
+    <path class="edged" d="M 850.0 752.0 L 872.0 752.0 L 872.0 249.0 L 538.0 249.0" marker-end="url(#arrow)"/>
+    <text class="small" x="866.0" y="500.5" text-anchor="middle" transform="rotate(-90 866.0 500.5)">choose again</text>
+  </g>
+  <g id="e_index_complete">
+    <path class="edge" d="M 295.0 869.0 L 295.0 895.0 L 910.0 895.0 L 910.0 170.0 L 982.0 170.0" marker-end="url(#arrow)"/>
+    <text class="small" x="602.5" y="888.0" text-anchor="middle">index complete</text>
+  </g>
+  <g id="e_next_event">
+    <path class="edged" d="M 990.0 1522.0 L 954.0 1522.0 L 954.0 258.0 L 982.0 258.0" marker-end="url(#arrow)"/>
+    <text class="small" x="947.0" y="890.0" text-anchor="middle" transform="rotate(-90 947.0 890.0)">next event</text>
+  </g>
+  <g id="legend">
+    <text class="lblb" x="60" y="959">Legend</text>
+    <rect class="box term" x="60" y="971" width="28" height="18" rx="3"/>
+    <text class="lbl" x="100" y="985">start</text>
+    <rect class="box proc" x="60" y="999" width="28" height="18" rx="3"/>
+    <text class="lbl" x="100" y="1013">step</text>
+    <rect class="box dec" x="60" y="1027" width="28" height="18" rx="3"/>
+    <text class="lbl" x="100" y="1041">question</text>
+    <rect class="box oper" x="60" y="1055" width="28" height="18" rx="3"/>
+    <text class="lbl" x="100" y="1069">reviewer action</text>
+    <rect class="box stop" x="460" y="971" width="28" height="18" rx="3"/>
+    <text class="lbl" x="500" y="985">event removed</text>
+    <rect class="box warn" x="460" y="999" width="28" height="18" rx="3"/>
+    <text class="lbl" x="500" y="1013">shown or noted only; nothing removed</text>
+    <rect class="box view" x="460" y="1027" width="28" height="18" rx="3"/>
+    <text class="lbl" x="500" y="1041">step for one view only</text>
+  </g>
+</svg>
